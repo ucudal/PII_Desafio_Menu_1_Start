@@ -15,5 +15,24 @@ namespace Ucu.Poo.Restaurant
     public class Menu
     {
         private ArrayList dishes = new ArrayList();
+        public void AddDish(Dish dish) 
+        {
+            this.dishes.Add(dish);
+        }
+        public void RemoveDish(Dish dish)
+        {
+            this.dishes.Remove(dish);
+        }
+        public Dish GetDishByName(string nombre)
+        {
+            foreach (Dish dish in dishes)
+            {
+                if (dish.Name == nombre)
+                {
+                    return dish;
+                }
+            }
+            return null;   
+        }
     }
 }
