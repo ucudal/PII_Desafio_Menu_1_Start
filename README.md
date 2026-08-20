@@ -41,6 +41,13 @@ implementa una clase diferente.
 por lo que deberán unir los cambios con frecuencia.
 -->
 
+> [!NOTE]
+>
+> Crea tu propio repositorio a partir de esta plantilla y clona ese repositorio
+> en tu equipo.
+
+<!-- Intentionally left blank -->
+
 > [!IMPORTANT]
 >
 > Para compilar el código en Visual Studio Code ejecuten el comando `Run Build
