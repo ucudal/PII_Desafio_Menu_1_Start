@@ -18,6 +18,7 @@ namespace Ucu.Poo.Restaurant
         /// </summary>
         public static void Main()
         {
+		    /* Quita los siguientes comentarios para probar tu solución */
             // Dish burger = new Dish("Burger", 5.99, false);
             // Dish salad = new Dish("Salad", 4.99, true);
             // Menu menu = new Menu();
