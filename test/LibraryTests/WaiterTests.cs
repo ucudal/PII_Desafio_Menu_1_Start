@@ -3,11 +3,37 @@
 //     Copyright (c) Programación II. Derechos reservados.
 // </copyright>
 //------------------------------------------------------------------------------
-
+using System;
 using NUnit.Framework;
 
 namespace Ucu.Poo.Restaurant.Tests
 {
+    public class Dish
+    {
+        public string Nombre { get; set; }
+        public string Descripcion { get; set; }
+        private decimal precio;
+        public bool esta_pronto { get; set; }
+
+        public decimal Precio
+        {
+            get { return precio; }
+            set
+            {
+                if (value >= 0) precio = value;
+                else throw new ArgumentException("El precio no puede ser negativo");
+            }
+        }
+
+        public Dish(string nombre, double precio, bool estaPronto)
+        {
+            Nombre = nombre;
+            Precio = (decimal)precio;
+            esta_pronto = estaPronto;
+            Descripcion = "sin descripción";
+        }
+    }
+}
     /* Quita los siguientes comentarios para probar tu solución */
     // [TestFixture]
     // public class WaiterTests
