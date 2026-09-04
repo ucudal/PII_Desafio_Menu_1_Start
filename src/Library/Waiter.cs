@@ -1,18 +1,26 @@
-//------------------------------------------------------------------------------
-// <copyright file="Waiter.cs" company="Universidad Católica del Uruguay">
-//     Copyright (c) Programación II. Derechos reservados.
-// </copyright>
-//------------------------------------------------------------------------------
-
-using System.Collections;
+using System;
 
 namespace Ucu.Poo.Restaurant
 {
-    /// <summary>
-    /// Representa un mozo en el restaurante, encargado de atender mesas.
-    /// </summary>
     public class Waiter
     {
-        private ArrayList assignedTables = new ArrayList();
+        public string Name { get; set; }
+        private Table assignedTable;
+
+        public Waiter(string name)
+        {
+            Name = name;
+        }
+
+        public void AssignTable(Table table)
+        {
+            assignedTable = table;
+        }
+
+        public void TakeOrder(Table table, Dish dish)
+        {
+            table.AddToOrder(dish);
+            Console.WriteLine($"[Mozo {Name}] Pedido anotado: {dish.Name} para Mesa {table.Number}.");
+        }
     }
 }
