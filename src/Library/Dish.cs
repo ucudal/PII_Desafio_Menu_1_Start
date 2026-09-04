@@ -1,15 +1,28 @@
-//------------------------------------------------------------------------------
-// <copyright file="Dish.cs" company="Universidad Católica del Uruguay">
-//     Copyright (c) Programación II. Derechos reservados.
-// </copyright>
-//------------------------------------------------------------------------------
+using System;
 
 namespace Ucu.Poo.Restaurant
 {
-    /// <summary>
-    /// Representa un platillo individual en el menú del restaurante.
-    /// </summary>
     public class Dish
     {
+        public string Name { get; set; }
+        public bool IsVegetarian { get; set; }
+        private decimal price;
+
+        public decimal Price
+        {
+            get { return price; }
+            set
+            {
+                if (value >= 0) price = value;
+                else throw new ArgumentException("El precio no puede ser negativo");
+            }
+        }
+
+        public Dish(string name, double price, bool isVegetarian)
+        {
+            Name = name;
+            Price = (decimal)price;
+            IsVegetarian = isVegetarian;
+        }
     }
 }
