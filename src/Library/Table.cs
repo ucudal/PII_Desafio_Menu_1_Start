@@ -45,5 +45,17 @@ namespace Ucu.Poo.Restaurant
         {
             return contadorPedidos > 0;
         }
+
+        // --- NUEVO MÉTODO EXIGIDO POR EXPERT ---
+        public double GetTotal()
+        {
+            decimal total = 0;
+            for (int i = 0; i < contadorPedidos; i++)
+            {
+                total += pedidosMesa[i].Price;
+            }
+            return (double)total; // Se castea a double como pide la letra del problema
+        }
     }
 }
+
