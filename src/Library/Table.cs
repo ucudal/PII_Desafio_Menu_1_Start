@@ -15,9 +15,59 @@ namespace Ucu.Poo.Restaurant
     {
         private ArrayList order = new ArrayList();
 
+        /// <summary>
+        /// Number of the table
+        /// </summary>
+        public int Number{ get; set; }
+
+        /// <summary>
+        /// Shows if the table is occupied
+        /// </summary>
+        public bool IsOccupied{ get; set; }
+
+        /// <summary>
+        /// Checks if the table has orders
+        /// </summary>
+        /// <returns></returns>
         public bool HasOrders()
         {
             return this.order.Count > 0;
+        }
+
+        /// <summary>
+        /// Changes the table to occupied
+        /// </summary>
+        public void Occupy()
+        {
+            this.IsOccupied = true;
+        }
+
+        /// <summary>
+        /// Changes the table to free and clears the orders
+        /// </summary>
+        public void Free()
+        {
+            this.IsOccupied = false;
+            this.order.Clear();
+        }
+
+        /// <summary>
+        /// Adds an order to the table
+        /// </summary>
+        /// <param name="dish"></param>
+        public void AddToOrder(Dish dish)
+        {
+            this.order.Add(dish);
+        }
+
+        /// <summary>
+        /// Creates an instanse of the class Table
+        /// </summary>
+        /// <param name="number"></param>
+        public Table(int number)
+        {
+            this.Number = number;
+            this.IsOccupied = false;
         }
     }
 }
